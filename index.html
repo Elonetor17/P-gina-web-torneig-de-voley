@@ -1,0 +1,318 @@
+<!-- Pàgina Web del Torneig de Vòlei de 4t D'ESO (Simplificada) -->
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Títol Obligatori -->
+    <title>Torneig de Vòlei 4t ESO - Informació Oficial</title>
+    <!-- Càrrega de Tailwind CSS (Single-file Mandate) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estil personalitzat i colors del tema */
+        :root {
+            --primary: #008080; /* Teal fosc */
+            --secondary: #FFD700; /* Or */
+            --text: #1a202c;
+            --background: #f7fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+        }
+        .header-bg {
+            background-color: var(--primary);
+            background-image: linear-gradient(135deg, #008080 0%, #00bfff 100%);
+        }
+        .section-title-line::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary);
+            margin-top: 8px;
+            border-radius: 9999px;
+        }
+        .countdown-segment {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 12px;
+            border-radius: 8px;
+            min-width: 60px;
+        }
+        .team-table th {
+            padding: 8px;
+            text-align: left;
+            background-color: var(--primary);
+            color: white;
+            font-weight: 700;
+        }
+        .team-table td {
+            padding: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- Capçalera (Header) -->
+    <header class="header-bg text-white shadow-xl">
+        <div class="container mx-auto px-4 py-8 md:py-16">
+            <div class="text-center">
+                <!-- Títol Obligatori -->
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-2 uppercase tracking-tight">
+                    Torneig de Vòlei 4t D'ESO
+                </h1>
+                <!-- DATA DE L'ESDEVENIMENT -->
+                <h2 class="text-2xl sm:text-3xl font-light mb-6">
+                    El gran dia és el Dilluns 17 de Novembre a les 12:45h
+                </h2>
+                
+                <!-- Contador Regressiu (A ser possible) -->
+                <div class="mt-4">
+                    <p class="text-lg font-semibold mb-3">TEMPS RESTANT PER L'INICI:</p>
+                    <div id="countdown" class="flex justify-center space-x-3 text-white">
+                        <div class="countdown-segment">
+                            <div id="days" class="text-3xl font-extrabold">00</div>
+                            <div class="text-xs font-medium uppercase">Dies</div>
+                        </div>
+                        <div class="countdown-segment">
+                            <div id="hours" class="text-3xl font-extrabold">00</div>
+                            <div class="text-xs font-medium uppercase">Hores</div>
+                        </div>
+                        <div class="countdown-segment">
+                            <div id="minutes" class="text-3xl font-extrabold">00</div>
+                            <div class="text-xs font-medium uppercase">Minuts</div>
+                        </div>
+                        <div class="countdown-segment">
+                            <div id="seconds" class="text-3xl font-extrabold">00</div>
+                            <div class="text-xs font-medium uppercase">Segons</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Contingut Principal -->
+    <main class="container mx-auto px-4 py-12 md:py-20">
+
+        <!-- 1. Format del Torneig (Obligatori) - Basat en les imatges -->
+        <section id="format" class="mb-16">
+            <h3 class="text-3xl font-bold mb-4 section-title-line">
+                Format i Regles del Torneig
+            </h3>
+            
+            <div class="p-8 bg-white rounded-xl shadow-lg border-l-4 border-primary">
+                <h4 class="text-2xl font-bold mb-4 text-primary">Estructura d'Eliminació Directa</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 mb-6">
+                    <li>El torneig consta de dues Semifinals, un Partit pel 3r i 4t lloc i la Final.</li>
+                    <li>Els resultats dels primers partits determinen els emparellaments següents.</li>
+                    <li>Campió: Guanyador de la final.</li>
+                    <li>Subcampió: Perdedor de la final.</li>
+                    <li>Tercer lloc: Guanyador del partit pel 3r lloc.</li>
+                    <li>Quart lloc: Perdedor del partit pel 3r lloc.</li>
+                </ul>
+
+                <h4 class="text-xl font-bold mb-3 text-primary">Duració i Puntuació dels Partits</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Tots els partits es juguen en el mateix camp un darrere l'altre.</li>
+                    <li>Durada: Els partits duren 10 minuts, i la final 15 minuts.</li>
+                    <li>Puntuació: El partit acabarà quan acabi el temps, o un dels 2 equips arribi a 16 punts (o 24 en el cas de la final).</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- 2. Equips i Emparellaments (Obligatori) - Basat en les imatges -->
+        <section id="equips" class="mb-16">
+            <h3 class="text-3xl font-bold mb-4 section-title-line">
+                Equips i Emparellaments
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Llista d'Equips i Jugadors -->
+                <div class="p-6 bg-white rounded-xl shadow-lg overflow-x-auto">
+                    <h4 class="text-2xl font-semibold mb-4 text-primary">Llista de Jugadors per Equip</h4>
+                    <table class="w-full text-sm text-left team-table rounded-lg overflow-hidden">
+                        <thead>
+                            <tr>
+                                <th>Equip 1</th>
+                                <th>Equip 2</th>
+                                <th>Equip 3</th>
+                                <th>Equip 4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Abril</td><td>Sheila</td><td>Georgina</td><td>Santiago</td></tr>
+                            <tr><td>Aina</td><td>Andrei</td><td>Pol M.</td><td>Dani</td></tr>
+                            <tr><td>León</td><td>Marina (B)</td><td>Martina</td><td>Jan</td></tr>
+                            <tr><td>Marta</td><td>Bianca</td><td>Isabella</td><td>Marina (A)</td></tr>
+                            <tr><td>Eddy</td><td>Rayan</td><td>Moha</td><td>Ainhoa</td></tr>
+                            <tr><td>Pol G.</td><td>Ian</td><td>Pablo</td><td>Marwa</td></tr>
+                            <tr><td></td><td></td><td></td><td>Aleem</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Emparellaments Inicials -->
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <h4 class="text-2xl font-semibold mb-4 text-primary">Emparellaments de les Semifinals</h4>
+                    <ul class="space-y-4 text-gray-700 text-lg">
+                        <li class="border-b pb-2 font-bold text-teal-600">
+                            Semifinal 1: Equip 1 VS Equip 2
+                        </li>
+                        <li class="border-b pb-2 font-bold text-teal-600">
+                            Semifinal 2: Equip 3 VS Equip 4
+                        </li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-6 italic">
+                        Els partits 3 i 4 (3r lloc i Final) seran definits pels resultats d'aquestes dues semifinals.
+                    </p>
+                     
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Horaris i Localització (Obligatori) - Basat en les imatges -->
+        <section id="horaris" class="mb-16">
+            <h3 class="text-3xl font-bold mb-4 section-title-line">
+                Horaris i Localització
+            </h3>
+            
+            <div class="md:grid md:grid-cols-2 gap-8">
+                <!-- Horaris -->
+                <div class="overflow-x-auto bg-white rounded-xl shadow-lg p-6 mb-8 md:mb-0">
+                    <h4 class="text-2xl font-semibold mb-4 text-primary">Horari del Torneig (17 de Novembre)</h4>
+                    <table class="w-full text-sm text-left team-table rounded-lg overflow-hidden">
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Partit</th>
+                                <th>Equip</th>
+                                <th>Horari</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="font-bold bg-yellow-50">
+                                <td>Semifinal 1</td>
+                                <td>Partit 1</td>
+                                <td>Equip 1 VS Equip 2</td>
+                                <td>12:45 - 12:55</td>
+                            </tr>
+                            <tr class="font-bold">
+                                <td>Semifinal 2</td>
+                                <td>Partit 2</td>
+                                <td>Equip 3 VS Equip 4</td>
+                                <td>12:55 - 13:05</td>
+                            </tr>
+                            <tr>
+                                <td>Partit 3r lloc</td>
+                                <td>Partit 3</td>
+                                <td>Perdedor Semifinal 1 VS Perdedor Semifinal 2</td>
+                                <td>13:05 - 13:15</td>
+                            </tr>
+                            <tr class="font-bold text-lg text-primary bg-yellow-100">
+                                <td>Final</td>
+                                <td>Partit 4</td>
+                                <td>Guanyador Semifinal 1 VS Guanyador Semifinal 2</td>
+                                <td>13:15 - 13:30</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Localització -->
+                <div id="ubicacio" class="p-6 bg-white rounded-xl shadow-lg">
+                    <h4 class="text-2xl font-semibold mb-4 text-primary">Ubicació: Pati de Dalt (IES Anna Gironella)</h4>
+                    <p class="text-gray-700 mb-4 font-semibold">
+                        IES Anna Gironella de Mundet
+                    </p>
+                    <p class="text-gray-700 mb-4 text-sm">
+                        Passeig de la Vall d'Hebron, 171 (o adreça propera per l'accés), 08035 Barcelona
+                    </p>
+                    <!-- Mapa Placeholder (Imatge Estàtica) -->
+                    <img 
+                        src="https://placehold.co/400x200/008080/ffffff?text=Ubicació+del+Torneig" 
+                        alt="Mapa de l'IES Anna Gironella de Mundet" 
+                        class="w-full h-auto rounded-lg shadow-md mb-4"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x200?text=Mapa+No+Disponible';"
+                    />
+                    <!-- Enllaç de Google Maps actualitzat, mantenint el link que apunta a les coordenades -->
+                    <a href="https://maps.app.goo.gl/9BQHnsXpDpEBPHD98" target="_blank" class="mt-4 inline-block text-sm font-semibold text-primary hover:text-teal-700">
+                        Obrir a Google Maps &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Secció de Tràiler (Obligatori) -->
+        <section id="trailer" class="mb-16 bg-primary p-8 rounded-xl shadow-2xl text-center">
+            <h3 class="text-3xl font-bold mb-4 text-white">
+                Tràiler del Torneig!
+            </h3>
+            <p class="text-yellow-300 mb-6 max-w-2xl mx-auto">
+                No et perdis l'emocionant vídeo promocional. Fes clic a continuació per veure-l a YouTube!
+            </p>
+            
+            <!-- Botó amb Link de YouTube ACTUALITZAT -->
+            <a href="https://youtu.be/V2og9gYvXgQ" target="_blank" class="inline-block px-10 py-4 text-lg font-bold uppercase rounded-full shadow-lg transition duration-300 bg-white text-primary hover:bg-gray-100">
+                <span class="mr-2">▶️</span> Veure el Tràiler (YouTube)
+            </a>
+        </section>
+        
+    </main>
+
+    <!-- Peu de Pàgina (Footer) -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <p class="text-sm">
+                &copy; 2025 Torneig de Vòlei de 4t D'ESO.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script del Contador Regressiu -->
+    <script>
+        // Funció del Contador Regressiu
+        function startCountdown() {
+            // Data Objectiu ACTUALITZADA: Dilluns, 17 de Novembre de 2025, 12:45:00h
+            const targetDate = new Date("November 17, 2025 12:45:00").getTime();
+            
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                // Càlculs de temps per dies, hores, minuts i segons
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Funció per afegir un zero inicial si el número és menor de 10
+                const formatTime = (time) => String(time).padStart(2, '0');
+
+                // Mostrar el resultat als elements amb els IDs corresponents
+                document.getElementById("days").innerHTML = formatTime(days);
+                document.getElementById("hours").innerHTML = formatTime(hours);
+                document.getElementById("minutes").innerHTML = formatTime(minutes);
+                document.getElementById("seconds").innerHTML = formatTime(seconds);
+
+                // Quan el compte enrere s'acaba
+                if (distance < 0) {
+                    clearInterval(x);
+                    const countdownElement = document.getElementById("countdown");
+                    if (countdownElement) {
+                        countdownElement.innerHTML = `<span class="text-2xl font-bold">TORNEIG EN MARXA!</span>`;
+                    }
+                }
+            }, 1000);
+        }
+
+        // Iniciar el compte enrere quan la finestra es carrega
+        window.onload = startCountdown;
+    </script>
+</body>
+</html>
